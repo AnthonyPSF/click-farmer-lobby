@@ -23,7 +23,7 @@
   --beige: #d9cba3;
   --ink: #29170a;
   --pixel: "Pixelify Sans", "Courier New", ui-monospace, monospace;
-  --tilt: 45deg; /* los cultivos se inclinan hacia la derecha */
+  --tilt: 90deg; /* los cultivos apuntan a la derecha */
   color-scheme: dark;
 }
 

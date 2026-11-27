@@ -57,7 +57,7 @@ const field = document.getElementById("field");
 const moneyEl = document.getElementById("money");
 let money = 0;
 // Inclinación de los sprites (--tilt en style.css), para conservarla al animar el golpe.
-const TILT = getComputedStyle(document.documentElement).getPropertyValue("--tilt").trim() || "45deg";
+const TILT = getComputedStyle(document.documentElement).getPropertyValue("--tilt").trim() || "90deg";
 const PARADE = [
   ["carrot", false, 0], ["radish", false, 3], ["tomato", false, 6], ["carrot", false, 9],
   ["watermelon", false, 2], ["radish", false, 12], ["carrot", true, 15], ["watermelon", true, 11],
