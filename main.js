@@ -56,8 +56,6 @@ renderCrops(false);
 const field = document.getElementById("field");
 const moneyEl = document.getElementById("money");
 let money = 0;
-// Inclinación de los sprites (--tilt en style.css), para conservarla al animar el golpe.
-const TILT = getComputedStyle(document.documentElement).getPropertyValue("--tilt").trim() || "90deg";
 const PARADE = [
   ["carrot", false, 0], ["radish", false, 3], ["tomato", false, 6], ["carrot", false, 9],
   ["watermelon", false, 2], ["radish", false, 12], ["carrot", true, 15], ["watermelon", true, 11],
@@ -84,7 +82,9 @@ for (const [id, golden, delay] of PARADE) {
   w.addEventListener("click", () => {
     if (w.classList.contains("popped")) return;
     hits += 1;
-    s.animate([{ transform: `rotate(${TILT}) scale(1.15, 0.85)` }, { transform: `rotate(${TILT})` }], { duration: 120 });
+    // Conserva la rotación del sprite (--tilt en style.css) durante el golpe.
+    const tilt = getComputedStyle(s).getPropertyValue("--tilt").trim();
+    s.animate([{ transform: `rotate(${tilt}) scale(1.15, 0.85)` }, { transform: `rotate(${tilt})` }], { duration: 120 });
     if (hits < clicks) return;
     hits = 0;
     const gain = c.value * (golden ? GOLDEN.value : 1);
