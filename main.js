@@ -30,6 +30,10 @@ if (DOWNLOAD_URL) {
 }
 
 // ---------- Tarjetas de cultivos ----------
+// Altura real de la barra superior (cambia si el menú se parte en dos líneas), para scroll-padding-top.
+const hud = document.querySelector(".hud");
+new ResizeObserver(() => document.documentElement.style.setProperty("--hud-h", `${hud.offsetHeight}px`)).observe(hud);
+
 const fmt = (n) => (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(1));
 function renderCrops(golden) {
   for (const card of document.querySelectorAll(".crop")) {

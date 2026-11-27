@@ -28,7 +28,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Al saltar a una sección, deja libre la barra superior (--hud-h, medida en main.js) más un respiro. */
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--hud-h, 64px) + 20px);
+}
 body {
   margin: 0;
   background: var(--dirt) url("assets/soil.png") repeat;
