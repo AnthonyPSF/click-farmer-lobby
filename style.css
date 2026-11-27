@@ -23,7 +23,7 @@
   --beige: #d9cba3;
   --ink: #29170a;
   --pixel: "Pixelify Sans", "Courier New", ui-monospace, monospace;
-  --tilt: 90deg; /* tarjetas de cultivos: giro de 90° a la derecha */
+  --tilt: 0deg; /* tarjetas de cultivos: derechos, con el tallo hacia arriba */
   color-scheme: dark;
 }
 
