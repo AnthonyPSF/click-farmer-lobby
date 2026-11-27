@@ -106,23 +106,32 @@ new ResizeObserver(() => {
     c.width = W * dpr; c.height = (H + PAD_TOP + PAD_BOTTOM) * dpr;
     c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, PAD_TOP * dpr);
   }
+  updateCursor(); // la escala cambia al cruzar el corte de escritorio
 }).observe(field);
 
-// Cursor de la partida: punto central y anillo del radio de clic.
-(() => {
-  const px = CLICK_RADIUS * 2 + 8, c = document.createElement("canvas");
+// Escala de la página (zoom de style.css): píxeles en pantalla por píxel de la franja.
+const zoomOf = () => stage.getBoundingClientRect().width / (stage.offsetWidth || 1) || 1;
+
+// Cursor de la partida: punto central y anillo del radio de clic (el cursor no se escala con la página).
+let cursorRing = 0;
+function updateCursor() {
+  const ring = Math.max(6, Math.round(CLICK_RADIUS * zoomOf()));
+  if (ring === cursorRing) return;
+  cursorRing = ring;
+  const px = ring * 2 + 8, c = document.createElement("canvas");
   c.width = c.height = px;
   const g = c.getContext("2d"), img = g.createImageData(px, px), mid = px / 2 - 0.5;
   for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) {
     const d = Math.hypot(x - mid, y - mid);
     const col = d <= 3 ? [255, 255, 255, 255] : d <= 4.5 ? [0, 0, 0, 204]
-      : Math.abs(d - CLICK_RADIUS) <= 1 ? [255, 255, 255, 230]
-      : Math.abs(d - CLICK_RADIUS) <= 2 ? [0, 0, 0, 153] : null;
+      : Math.abs(d - ring) <= 1 ? [255, 255, 255, 230]
+      : Math.abs(d - ring) <= 2 ? [0, 0, 0, 153] : null;
     if (col) img.data.set(col, (y * px + x) * 4);
   }
   g.putImageData(img, 0, 0);
   field.style.cursor = `url(${c.toDataURL()}) ${px / 2} ${px / 2}, crosshair`;
-})();
+}
+updateCursor();
 
 // ---------- Efectos ----------
 const rings = [], particles = [], sparkles = [];
@@ -156,8 +165,9 @@ function floatText(text, golden, x, y) {
 
 // CoinFx.fly: la moneda salta un poco y vuela al contador de dinero de la barra.
 function coins(x, y, n) {
-  const f = stage.getBoundingClientRect(), t = coinIcon.getBoundingClientRect();
-  const fx = f.left + x, fy = f.top + y, tx = t.left + t.width / 2, ty = t.top + t.height / 2;
+  // Coordenadas de pantalla pasadas a las de la página escalada, donde viven las monedas.
+  const z = zoomOf(), f = stage.getBoundingClientRect(), t = coinIcon.getBoundingClientRect();
+  const fx = f.left / z + x, fy = f.top / z + y, tx = (t.left + t.width / 2) / z, ty = (t.top + t.height / 2) / z;
   const at = (px, py, s = 1) => ({ transform: `translate(${px - 6}px, ${py - 6}px) scale(${s})` });
   for (let i = 0; i < n; i++) {
     const el = document.createElement("span");
@@ -345,7 +355,7 @@ class Walker {
 field.addEventListener("pointerdown", (e) => {
   if (e.button !== 0) return;
   e.preventDefault(); // sin foco ni selección de texto al hacer clic
-  const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const z = zoomOf(), r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z;
   ring(x, y);
   for (const w of walkers)
     if (w.hittable && Math.hypot(w.x - x, w.y - y) <= CLICK_RADIUS + w.hitRadius) w.hit();

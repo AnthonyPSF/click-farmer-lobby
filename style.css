@@ -28,6 +28,9 @@
 }
 
 * { box-sizing: border-box; }
+/* En escritorio la página se ve como con el zoom del navegador al 67 %. En celulares se queda al 100 %
+   para que el texto siga legible. main.js compensa esta escala en los clics, las monedas y el cursor. */
+@media (min-width: 900px) { html { zoom: 0.67; } }
 html {
   scroll-behavior: smooth;
   /* Al saltar a una sección, deja libre la barra superior (--hud-h, medida en main.js) más un respiro. */
