@@ -108,22 +108,27 @@ body::before {
 .hero-logo img { position: relative; width: min(320px, 100%); filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.35)); }
 @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-/* Franja de cultivos caminando: se les puede hacer clic, como en la partida. */
-.field { position: relative; height: 220px; margin-top: 28px; }
-.walker {
-  position: absolute; bottom: 14px; left: 0;
-  border: 0; padding: 0; background: none; cursor: crosshair;
-  animation: walk var(--dur) linear infinite;
-  animation-delay: var(--delay);
+/* Franja de cultivos caminando: se les puede hacer clic, como en la partida (main.js). */
+.field { position: relative; height: 220px; margin-top: 28px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.stage { position: absolute; inset: 0; }
+.fx { position: absolute; left: 0; top: -140px; width: 100%; height: calc(100% + 180px); pointer-events: none; }
+.walker { position: absolute; left: 0; top: 0; border: 0; padding: 0; background: none; cursor: inherit; }
+.walker[hidden] { display: none; }
+.walker:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.sprite.once { animation-iteration-count: 1; animation-fill-mode: forwards; }
+/* Texto flotante de la partida (floating_text.gd + UIStyle.style_label). */
+.float-text {
+  position: absolute; z-index: 3; pointer-events: none; white-space: nowrap;
+  translate: -50% -50%; font-size: 24px; color: rgb(153, 255, 128);
+  -webkit-text-stroke: 8px #0f0a08; paint-order: stroke fill;
 }
-.walker .sprite { --s: 3; --tilt: 270deg; } /* franja superior: media vuelta más que las tarjetas */
-@keyframes walk { from { transform: translateX(-160px); } to { transform: translateX(calc(100vw + 40px)); } }
-.walker.popped { visibility: hidden; }
-.loot {
-  position: absolute; pointer-events: none; color: var(--gold); font-size: 22px;
-  text-shadow: 2px 2px 0 var(--ink); animation: loot 0.9s ease-out forwards;
+.float-text.golden { font-size: 28px; color: rgb(255, 217, 51); }
+/* Moneda pixel de CoinFx. */
+.coin {
+  position: fixed; left: 0; top: 0; z-index: 20; width: 12px; height: 12px; pointer-events: none;
+  border: 1px solid #593305;
+  background: linear-gradient(#fff599, #fff599) 1px 1px / 4px 4px no-repeat, #ffd126;
 }
-@keyframes loot { to { transform: translateY(-48px); opacity: 0; } }
 
 /* Hoja de sprites horizontal de cuadros de 32 px (igual que Crop._get_frames). */
 .sprite {
@@ -279,7 +284,5 @@ footer a { color: var(--cream); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .title, .hero-logo::before, .sprite { animation: none; }
-  .field { display: flex; justify-content: space-around; align-items: flex-end; padding-bottom: 14px; }
-  .walker { position: static; animation: none; }
+  .title, .hero-logo::before { animation: none; }
 }
