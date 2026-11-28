@@ -101,6 +101,7 @@ body::before {
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
 .meta { margin: 14px 0 4px; text-align: center; color: var(--cream); font-size: 18px; letter-spacing: 0.05em; text-shadow: 2px 2px 0 var(--ink); }
 .meta .pending { color: var(--gold); }
+.meta.install-note { max-width: 56ch; margin: 10px auto 4px; font-size: 20px; line-height: 1.4; letter-spacing: 0.03em; }
 
 .hero-logo { position: relative; display: grid; place-items: center; }
 .hero-logo::before {
