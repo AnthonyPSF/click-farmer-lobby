@@ -259,6 +259,7 @@ p { margin: 0 0 12px; }
 .member .role { color: var(--gold); font-size: 21px; }
 .member .id { color: var(--muted); font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 .professor { margin-top: 24px; text-align: center; }
+.uni-note { margin: 20px auto 0; font-size: 20px; }
 .professor .label { color: var(--muted); font-size: 20px; }
 .professor .name { font-size: 32px; }
 
