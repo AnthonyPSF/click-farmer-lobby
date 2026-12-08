@@ -1,5 +1,5 @@
 // Enlace de Google Drive al ClickFarmer.exe. Mientras esté vacío, el botón muestra un aviso.
-const DOWNLOAD_URL = "https://drive.google.com/drive/folders/1eNbR_zQeaRZN8e84XShr0vM3NBD-_aG2?usp=sharing";
+const DOWNLOAD_URL = "https://drive.google.com/drive/folders/1WZxqjJK3UsEwRIzOeo4SxF1R-oIyf3IA?usp=sharing";
 
 // Mismos datos que Balance.CROPS, CROP_ANIM_FPS y CROP_COLORS del juego. "clicks" es solo para la franja del lobby.
 const CROPS = {
